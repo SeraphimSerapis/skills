@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vertical Slice Delivery"
+  short_description: "Disciplined setup, commits, tests, and docs"
+  default_prompt: "Use $vertical-slice-delivery to build this change with tests, atomic commits, and project documentation."

@@ -1,0 +1,39 @@
+# Personal Agent Skills
+
+A collection of agent skills I use daily and share with others. Each skill is a
+self-contained directory with a `SKILL.md` (plus any supporting files) that any
+agent harness can load.
+
+## Skills
+
+| Skill | What it does |
+|-------|--------------|
+| [gh-maintainer-review](gh-maintainer-review/) | Adversarial maintainer-level PR review: confirms the reported issue on the base branch, tries to falsify the patch's claims, and returns APPROVE / REQUEST CHANGES / CLOSE / NEEDS INFORMATION. Can push a small maintainer follow-up commit when authorized (`FIX_IF_NEEDED`). |
+| [socialvoice](socialvoice/) | Drafts and revises LinkedIn and X posts in my social voice — technical-executive tone, brief-first workflow, channel-aware (LinkedIn, X single/long post, thread). Disabled for model self-invocation. |
+| [vertical-slice-delivery](vertical-slice-delivery/) | Disciplined code delivery: smallest complete change that is scoped, verified, and resumable. Baseline-first, repository-aware checks, atomic commits, evidence-based handoff. For implementations, refactors, migrations, review-ready changes. |
+
+## Installation
+
+Copy or symlink each skill directory into your agent's skills folder:
+
+```bash
+git clone <this-repo-url> ~/agent-skills
+mkdir -p ~/.pi/agent/skills
+ln -s ~/agent-skills/gh-maintainer-review ~/.pi/agent/skills/
+ln -s ~/agent-skills/socialvoice ~/.pi/agent/skills/
+ln -s ~/agent-skills/vertical-slice-delivery ~/.pi/agent/skills/
+```
+
+For pi, skills in `~/.pi/agent/skills/<name>/SKILL.md` are discovered
+automatically. Other agents typically use `~/.agents/skills/` or a per-project
+`.agents/skills/` — same layout, same symlink trick.
+
+## Layout
+
+```
+<skill-name>/
+  SKILL.md            # frontmatter (name, description) + instructions
+  agents/             # optional agent-harness config (e.g. openai.yaml)
+```
+
+See [AGENTS.md](AGENTS.md) for how to add or update a skill in this repo.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Social Voice"
+  short_description: "Write in Tim’s social media voice"
+  default_prompt: "Use $socialvoice to draft or revise this for LinkedIn or X."
+
+policy:
+  allow_implicit_invocation: false
