@@ -9,6 +9,7 @@ agent harness can load.
 | Skill | What it does |
 |-------|--------------|
 | [ask-astra](ask-astra/) | Consults `gpt-6.3-astra` via non-interactive `codex exec` for a focused second opinion, code or diff review, plan critique, or bug diagnosis, with source validation before acting. |
+| [ask-pi](ask-pi/) | Consults a model configured in local `pi` CLI via read-only `pi -p` for a focused second opinion or large-context review, with source validation before acting. |
 | [gh-maintainer-review](gh-maintainer-review/) | Adversarial maintainer-level PR review: confirms the reported issue on the base branch, tries to falsify the patch's claims, and returns APPROVE / REQUEST CHANGES / CLOSE / NEEDS INFORMATION. Can push a small maintainer follow-up commit when authorized (`FIX_IF_NEEDED`). |
 | [multi-model-review](multi-model-review/) | Independent multi-model PR, codebase, and architecture reviews (including Codex CLI), with evidence-based triage and optional coordinated fixes. |
 | [socialvoice](socialvoice/) | Drafts and revises LinkedIn and X posts in my social voice — technical-executive tone, brief-first workflow, channel-aware (LinkedIn, X single/long post, thread). Disabled for model self-invocation. |
@@ -22,6 +23,7 @@ Copy or symlink each skill directory into your agent's skills folder:
 git clone <this-repo-url> ~/agent-skills
 mkdir -p ~/.pi/agent/skills
 ln -s ~/agent-skills/ask-astra ~/.pi/agent/skills/
+ln -s ~/agent-skills/ask-pi ~/.pi/agent/skills/
 ln -s ~/agent-skills/gh-maintainer-review ~/.pi/agent/skills/
 ln -s ~/agent-skills/multi-model-review ~/.pi/agent/skills/
 ln -s ~/agent-skills/socialvoice ~/.pi/agent/skills/
