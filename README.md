@@ -11,7 +11,7 @@ agent harness can load.
 | [ask-astra](ask-astra/) | Consults `gpt-6.3-astra` via non-interactive `codex exec` for a focused second opinion, code or diff review, plan critique, or bug diagnosis, with source validation before acting. |
 | [ask-pi](ask-pi/) | Consults a model configured in local `pi` CLI via read-only `pi -p` for a focused second opinion or large-context review, with source validation before acting. |
 | [gh-maintainer-review](gh-maintainer-review/) | Adversarial maintainer-level PR review: confirms the reported issue on the base branch, tries to falsify the patch's claims, and returns APPROVE / REQUEST CHANGES / CLOSE / NEEDS INFORMATION. Can push a small maintainer follow-up commit when authorized (`FIX_IF_NEEDED`). |
-| [multi-model-review](multi-model-review/) | Independent multi-model PR, codebase, and architecture reviews (including Codex CLI), with evidence-based triage and optional coordinated fixes. |
+| [multi-model-review](multi-model-review/) | Independent multi-model PR, codebase, architecture, and spec reviews across native models, Codex CLI, and `pi` CLI, with source-verified triage, model-signal comparison, and optional coordinated fixes. |
 | [socialvoice](socialvoice/) | Drafts and revises LinkedIn and X posts in my social voice — technical-executive tone, brief-first workflow, channel-aware (LinkedIn, X single/long post, thread). Disabled for model self-invocation. |
 | [vertical-slice-delivery](vertical-slice-delivery/) | Disciplined code delivery: smallest complete change that is scoped, verified, and resumable. Baseline-first, repository-aware checks, atomic commits, evidence-based handoff. For implementations, refactors, migrations, review-ready changes. |
 

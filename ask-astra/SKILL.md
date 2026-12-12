@@ -1,6 +1,6 @@
 ---
 name: ask-astra
-description: Use when the user asks to consult Astra (gpt-6.3-astra) or Codex CLI for a single independent opinion on code, a diff, a plan, or a bug. Validates findings against source before acting. Exclude multi-model reviews and reviewer panels.
+description: Use when the user asks to consult Astra (gpt-6.3-astra) or Codex CLI for a single independent opinion on code, a diff, a plan, or a bug. Validates findings against source before acting. Exclude pi CLI consultations, multi-model reviews, and reviewer panels.
 ---
 
 # Ask Astra
@@ -17,7 +17,7 @@ Consult `gpt-6.3-astra` non-interactively through `codex exec` for an independen
 ## Prompt Contract
 
 - **Pin exact context:** State the working root, pinned revision or diff (`git diff --find-renames <merge-base> <head>` plus `--stat`, or exact files and symbols), and the concrete question or decision to evaluate.
-- **Target context loading:** Point to applicable repository instructions (`AGENTS.md`, `CLAUDE.md`) and only the design docs relevant to the question.
+- **Target context loading:** Point to applicable repository instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and only the design docs relevant to the question.
 - **Read-only and output rules:** Instruct Astra to inspect without writing, never create files or scratch reports itself, and describe reproduction steps whenever a probe requires writes or unavailable permissions. Instruct it to return its **complete answer or report as its final assistant message** (since `-o` captures the last assistant message outside the sandbox; asking for a separate summary overwrites `-o`).
 - **Falsification and evidence bar:** Ask Astra to trace callers, guards, error paths, and tests, actively try to disprove each candidate issue before reporting it, cite exact `file:line`, trigger or mechanism, impact, and smallest fix, and state explicitly when no supported issues remain.
 - **Match output shape to the ask:**
@@ -50,4 +50,4 @@ codex exec --ephemeral \
 1. **Confirm real completion:** Check exit status, diagnostics, and the complete final answer. Reject missing, empty, refused, truncated, or unsupported results, and surface inaccessible inputs or failed probes. On timeout, terminate and reap the run before retrying once with fresh output storage. Retry transient failures only.
 2. **Judge before acting:** Verify every cited line, assumption, bug, or API claim against live source (using the pinned revision for committed reviews when the checkout differs), callers, guards, tests, and repo decisions. Classify each actionable point as **Accept**, **Defer**, **Unresolved** (note missing evidence), or **Reject** (note refutation).
 3. **Recheck baseline:** Recheck the recorded Git state or fingerprinted files before reporting or editing, and revalidate any findings affected by drift.
-4. **Deliver cleanly:** Report Astra's verified signal (what held up, what was rejected and why), and apply code changes yourself only when the user asked to implement them, with focused regression tests and real verification.
+4. **Deliver cleanly:** For multi-point reviews or critiques, lead with a 1-line verified-signal summary naming the actual model run and confirmed, refuted, and unresolved distinct claim counts, then report what held up and concise refutations. Apply code changes yourself only when the user asked to implement them, with focused regression tests and real verification.
