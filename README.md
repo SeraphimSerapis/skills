@@ -9,7 +9,7 @@ agent harness can load.
 | Skill | What it does |
 |-------|--------------|
 | [gh-maintainer-review](gh-maintainer-review/) | Adversarial maintainer-level PR review: confirms the reported issue on the base branch, tries to falsify the patch's claims, and returns APPROVE / REQUEST CHANGES / CLOSE / NEEDS INFORMATION. Can push a small maintainer follow-up commit when authorized (`FIX_IF_NEEDED`). |
-| [multi-model-review](multi-model-review/) | Parallel multi-model code and architecture review pairing native swarm models with Codex CLI (`gpt-6.3-astra`), followed by judge validation and disjoint fix fan-out. |
+| [multi-model-review](multi-model-review/) | Independent multi-model PR, codebase, and architecture reviews (including Codex CLI), with evidence-based triage and optional coordinated fixes. |
 | [socialvoice](socialvoice/) | Drafts and revises LinkedIn and X posts in my social voice — technical-executive tone, brief-first workflow, channel-aware (LinkedIn, X single/long post, thread). Disabled for model self-invocation. |
 | [vertical-slice-delivery](vertical-slice-delivery/) | Disciplined code delivery: smallest complete change that is scoped, verified, and resumable. Baseline-first, repository-aware checks, atomic commits, evidence-based handoff. For implementations, refactors, migrations, review-ready changes. |
 
