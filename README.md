@@ -12,6 +12,7 @@ agent harness can load.
 | [ask-pi](ask-pi/) | Consults a model configured in local `pi` CLI via read-only `pi -p` for a focused second opinion or large-context review, with source validation before acting. |
 | [gh-maintainer-review](gh-maintainer-review/) | Maintainer PR review for standalone and stacked pull requests with a frozen acceptance checklist and detached-HEAD checkouts: `INITIAL_REVIEW` for first adversarial assessment, `FOLLOWUP_REVIEW` for bounded verification, and `APPLY_REMEDIES` for authorized maintainer patches. |
 | [multi-model-review](multi-model-review/) | Independent multi-model PR, codebase, architecture, and spec reviews across native models, Codex CLI, and `pi` CLI, with source-verified triage, model-signal comparison, and optional coordinated fixes. |
+| [optimization-run](optimization-run/) | Manual-only repo-scoped hardening sprint across dependencies, fuzzing, dead code, flaky tests, CI speed, resource use, and docs, with Apple and Linux/Docker platform guides. |
 | [socialvoice](socialvoice/) | Drafts and revises LinkedIn and X posts in my social voice — technical-executive tone, brief-first workflow, channel-aware (LinkedIn, X single/long post, thread). Disabled for model self-invocation. |
 | [vertical-slice-delivery](vertical-slice-delivery/) | Disciplined code delivery: smallest complete change that is scoped, verified, and resumable. Baseline-first, repository-aware checks, atomic commits, evidence-based handoff. For implementations, refactors, migrations, review-ready changes. |
 
@@ -26,6 +27,7 @@ ln -s ~/agent-skills/ask-astra ~/.pi/agent/skills/
 ln -s ~/agent-skills/ask-pi ~/.pi/agent/skills/
 ln -s ~/agent-skills/gh-maintainer-review ~/.pi/agent/skills/
 ln -s ~/agent-skills/multi-model-review ~/.pi/agent/skills/
+ln -s ~/agent-skills/optimization-run ~/.pi/agent/skills/
 ln -s ~/agent-skills/socialvoice ~/.pi/agent/skills/
 ln -s ~/agent-skills/vertical-slice-delivery ~/.pi/agent/skills/
 ```
