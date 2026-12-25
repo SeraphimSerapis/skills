@@ -70,7 +70,7 @@ For each vertical slice:
    - Update tests, documentation, examples, and operational instructions with the behavior they describe.
 4. Run the focused check plus applicable format, lint, typecheck, build, or migration checks for the touched area.
 5. Inspect the diff for scope, correctness, secrets, generated noise, stale instructions, and accidental changes.
-6. Commit only when requested or required by the established workflow. Follow the repository's commit convention and stage only the verified slice.
+6. Commit only when requested or required by the established workflow. Follow the repository's commit convention and stage only the verified slice. For stacked pull requests, keep layers ordered bottom-up and follow the repository's branch and merge workflow.
 
 When no commit convention exists, use `<type>: <summary>` and add a body when the reason is not obvious.
 
@@ -112,6 +112,6 @@ Report:
 - Final repository state and commits created, if any.
 - Skipped checks, baseline failures, accepted risks, remaining work, and decisions needed.
 
-If work stops before completion, record completed work, the current slice, the next action, and the exact verification already run.
+If work stops before completion, record completed work, the current slice, the next action, and the exact verification already run. When an approved plan or V1 milestone completes, stop and offer a concise handoff so follow-up features start in a fresh session rather than stacking onto the same thread.
 
 **Complete when:** another person or agent can verify the result and continue without rediscovering the repository state or prior decisions.
