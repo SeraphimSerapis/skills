@@ -11,7 +11,7 @@ Run a structured, multi-lane hardening sprint on a single repository. Every lane
 
 ## Scope and endpoint
 
-This skill runs repository-scoped engineering lanes and stops at clean per-lane commits on a task branch with a measured ledger. Landing (push, PR, merge, task-branch cleanup) and deploy (app store upload, device install, container rollout) are not lanes. Execute them only when explicitly requested in the same turn, after the final gate passes.
+This skill runs repository-scoped engineering lanes and stops at clean per-lane commits on a task branch with a measured ledger when commits are authorized (or at verified uncommitted changes on the task branch if commits were not requested). Landing (push, PR, merge, task-branch cleanup) and deploy (app store upload, device install, container rollout) are not lanes. Execute them only when explicitly requested in the same turn, after the final gate passes.
 
 Temporary worker worktrees and worker branches created by this run are cleaned up in-scope once their commits are integrated and verified.
 
@@ -22,12 +22,14 @@ Load every guide whose platform appears in the repository (both for mixed monore
 - Apple (iOS, macOS, Xcode, SwiftPM): [platforms/apple.md](platforms/apple.md)
 - Linux and Docker services (Ubuntu, systemd, Docker Compose, server apps): [platforms/linux-docker.md](platforms/linux-docker.md)
 
-## 1. Preflight (read-only)
+## 1. Preflight
+
+Steps 1 to 3 and 5 to 7 are strictly read-only. Create the task branch or worktree in Step 4 only when implementation is authorized (otherwise stay report-only).
 
 1. Read repository instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`). Repository rules override generic advice here.
-2. Check `git status --short`. Record pre-existing dirty paths as off-limits without stashing or reverting them. If the caller's checkout is dirty or sits on a live deployment directory, integrate on a task branch inside a clean separate worktree or clone outside that path.
+2. Check `git status --short`, `git worktree list`, and recent active branches. Record pre-existing dirty paths as off-limits without stashing or reverting them. Stop and confirm if another active worktree or session appears to be editing the same repository. If the caller's checkout is dirty or sits on a live deployment directory, integrate on a task branch inside a clean separate worktree or clone outside that path.
 3. If the directory is not a Git repository, stop after preflight and ask whether to run `git init` with a baseline commit or stay report-only. Never run destructive lanes without undo history.
-4. Record `BASELINE_BRANCH` and `BASELINE_SHA`. If starting on a default or protected branch, create a task branch (for example `chore/optimization-run`) from `BASELINE_SHA`; otherwise reuse the existing task branch.
+4. Workspace setup (once implementation is authorized): record `BASELINE_BRANCH` and `BASELINE_SHA`. If starting on a default or protected branch, create a task branch (for example `chore/optimization-run`) from `BASELINE_SHA`; otherwise reuse the existing task branch.
 5. Locate the repository's verification gate (build, test, lint, typecheck, localization, or CI script). If no automated gate exists, report behavior-changing lanes as blocked until you add a minimal check or the user approves proceeding.
 6. Capture **Before** baselines:
    - build, lint, and typecheck status;
@@ -43,7 +45,7 @@ Load every guide whose platform appears in the repository (both for mixed monore
 
 ## 2. Lanes and evidence bars
 
-Run all lanes by default, or only the subset/exclusions passed as arguments. Do not invent cosmetic churn to tick a lane box; record zero-yield lanes under **Measured, unchanged**.
+Run all seven default lanes below, or only the subset/exclusions passed as arguments. Opt-in lanes are excluded from default runs and execute only when explicitly named in arguments. Do not invent cosmetic churn to tick a lane box; record zero-yield lanes under **Measured, unchanged**.
 
 | Lane | Scope | Done means |
 | --- | --- | --- |
@@ -54,8 +56,9 @@ Run all lanes by default, or only the subset/exclusions passed as arguments. Do 
 | `ci` | Speed up CI workflows, verification scripts, or slow test harnesses without dropping coverage, security scans, or policy checks. | For local checks, 3-run median and spread recorded before and after under matching cache state (claim a win only when delta exceeds spread). For remote-only CI configs, run syntax/schema validation and mark wall-clock delta pending first CI run. Paid runner or tier changes are flagged, not applied. |
 | `resources` | Cut excessive CPU wakeups, RAM retention/leaks, disk/SSD write amplification, missing timeouts, unbounded caches, and FD/socket/pool leaks. Skip speculative micro-optimizations that hurt readability. | Before/after measurement (or documented structural I/O reduction when runtime profiling is unavailable) paired with a stated behavior invariant and a test proving it still holds. |
 | `docs` | Run after code lanes are integrated. Update setup, commands, flags, and architecture notes to match live code; keep env vars with placeholders, non-obvious ops, unwritten conventions, and any sections repository instructions require; prune stale boilerplate tutorials, finished phase logs, and cross-file duplication. | Every cut is listed in the report; decision records (ADRs) are preserved; paths and flags match live code. |
+| `invariants` (opt-in) | Run only when explicitly requested in arguments (for example `invariants` or `state-machines`). Map implicit state machines, invalid transitions, race conditions, lost updates, or evaluator/grader verdict logic; replay recorded traces read-only where available. | Every confirmed state, race, or grading defect has an explicit guard or transition fix plus a regression test (and read-only trace-replay diff if applicable). |
 
-When `deps`, `fuzz`, `resources`, or `docs` judges behavior governed by an active protocol or moving standard (for example MCP, OpenAPI, web APIs, or container specs), verify the current official specification first; if unreachable, mark the finding unverified.
+When `deps`, `fuzz`, `resources`, `invariants`, or `docs` judges behavior governed by an active protocol or moving standard (for example MCP, OpenAPI, web APIs, or container specs), verify the current official specification first; if unreachable, mark the finding unverified. When any lane edits HTML, CSS, or client-side JavaScript, verify current modern web platform standards and accessibility requirements before finalizing.
 
 ## 3. Orchestration
 
