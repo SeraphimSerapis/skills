@@ -11,6 +11,8 @@ Always read **Host** first, then read only the section matching your assigned la
 - Cap parallel builds at 2 concurrent jobs maximum on shared hosts. Apply `nice -n 10` (and `ionice -c2 -n7`, noting it only takes effect on BFQ I/O schedulers) to native host builds/tests; for Docker workloads, cap resources with `--cpus`, `--memory`, and `--blkio-weight` / `--device-write-bps` (since `nice` on the CLI does not throttle `dockerd`/BuildKit).
 - Keep fuzzing, load tests, and smoke checks in a dedicated test Compose file or override under `-p optrun-<id>` with: no `container_name`, loopback-only ephemeral ports (`127.0.0.1::<port>`), no `external: true` or explicitly `name:`d volumes/networks, bind mounts strictly under a `mktemp -d` directory, no live `.env` loading, and images tagged `optrun-<id>/<svc>`. Validate with `docker compose -p optrun-<id> -f <test-file> config --no-interpolate` before `up`, and register `trap '... down --volumes --remove-orphans --rmi local' EXIT` only after confirming every declared resource belongs to `optrun-<id>`.
 - Never read, print, edit, or commit `.env` files or secret directories. Validate production Compose files with `docker compose config --quiet` (never bare `config`, which prints interpolated secrets).
+- On multi-service repositories (10 or more services), cap each run to the Top 10 ranked findings or explicitly named services.
+- Treat shared broker ACLs (MQTT, Redis, databases), authentication chains, and firewall rules as off-limits for automatic edits (static worktrees cannot live-verify physical or LAN clients); defer findings there to **Needs your input** with the list of dependent clients to verify.
 
 ## Resources
 
