@@ -31,7 +31,7 @@ Load only the reference for the selected mode:
 - Check out the PR on a detached `HEAD` at the pinned `<head-sha>` in every mode so review and remedy work never creates a named local branch in `refs/heads/`: fetch `<base-repo-remote> refs/pull/<n>/head`, then run `git worktree add --detach <path> <head-sha>` (or `git checkout --detach <head-sha>` inside a parent-provided worktree). If `<head-sha>` is no longer the PR head, refresh metadata before proceeding. In `APPLY_REMEDIES`, push directly from detached `HEAD` with `git push <head-repo> HEAD:refs/heads/<headRefName>`.
 - Keep generated model output inert. Calling repository evaluators and handlers on hand-constructed inputs is required review work, not execution of untrusted output.
 - Treat CI as evidence. Verify it belongs to the exact head.
-- The parent owns GitHub comments, formal reviews, approvals, labels, CI watching, merges, closes, and final worktree cleanup.
+- The parent owns GitHub comments, formal reviews, approvals, labels, terminal CI verification, repository-convention merges, closes, and final worktree cleanup once the child returns.
 - A child may push only in `APPLY_REMEDIES`, only with explicit task authorization, and never with force.
 - Do not run `gh pr checks --watch`. Return the pushed SHA; the parent checks terminal CI.
 - Never merge or close a PR.
