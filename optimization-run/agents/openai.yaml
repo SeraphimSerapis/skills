@@ -1,0 +1,5 @@
+interface:
+  display_name: "Optimization Run"
+  short_description: "Run a multi-lane repo hardening and optimization sprint"
+policy:
+  allow_implicit_invocation: false
